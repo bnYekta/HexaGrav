@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: MIT
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  cpp-cmake:
+    name: C++ (${{ matrix.os }}, C++${{ matrix.std }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        std: ["11", "17"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: >
+          cmake -B build
+          -DHEXAGRAV_USE_CPP11=${{ matrix.std == '11' && 'ON' || 'OFF' }}
+          -DHEXAGRAV_STRICT_WARNINGS=ON
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Run CTest
+        run: ctest --test-dir build --output-on-failure -C Release
+
+      - name: Run MCU Footprint Benchmark
+        run: |
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            ./build/Release/bench_mcu_footprint.exe || ./build/bench_mcu_footprint.exe
+          else
+            ./build/bench_mcu_footprint
+          fi
+        shell: bash
+
+  cpp-sanitizers-linux:
+    name: C++ ASan + UBSan (Ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build & run unit tests with ASan + UBSan
+        run: |
+          CXX_FLAGS="-std=c++17 -O1 -g -Wall -Wextra -Wpedantic -Werror -Wconversion -Wshadow -fsanitize=address,undefined -fno-omit-frame-pointer"
+          mkdir -p build_san
+          for t in test_kinematics test_gravity_and_power test_gait_and_motion test_safety_and_servo360; do
+            g++ $CXX_FLAGS -Iinclude -Isrc src/*.cpp tests/${t}.cpp -o build_san/${t}
+            ./build_san/${t}
+          done
+
+  python-pytest:
+    name: Python Companion Package & CLI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install package and pytest
+        run: pip install -e "./python[dev]"
+
+      - name: Run pytest
+        run: pytest ./python
+
+      - name: Smoke test hexagrav-sim CLI
+        run: |
+          hexagrav-sim compare-planets --csv /tmp/planets.csv --svg /tmp/planets.svg
+          hexagrav-sim sweep-workspace --csv /tmp/ws.csv
+
+  arduino-examples-compile:
+    name: Arduino CLI Compile Matrix
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install AVR core
+        run: arduino-cli core install arduino:avr
+
+      - name: Compile all .ino sketches for Arduino Mega 2560
+        run: |
+          for sketch in examples/*/; do
+            if ls "${sketch}"*.ino 1>/dev/null 2>&1; then
+              arduino-cli compile --library . --fqbn arduino:avr:mega "${sketch}"
+            fi
+          done

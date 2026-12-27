@@ -1,0 +1,19 @@
+name: Hardware Adapter Request / Contribution
+description: Request or propose a reusable adapter guide for a specific servo bus or PWM driver
+title: "[Adapter]: "
+labels: ["adapter", "enhancement"]
+body:
+  - type: input
+    id: driver
+    attributes:
+      label: Servo Controller / Driver IC / Bus
+      placeholder: "e.g., PCA9685 I2C, Feetech STS3215 UART, Dynamixel Protocol 2.0, Servo2040 PIO, micro-ROS"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Mapping Requirements & Safety Considerations
+      description: Describe command units (us, ticks, rad/s), feedback sensors (if 360-deg), and current/brownout behaviors.
+    validations:
+      required: true

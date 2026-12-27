@@ -1,0 +1,26 @@
+name: Feature Request
+description: Propose a locomotion feature, gravity preset, or safety/math enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement / Ecosystem Need
+      description: What robotics, STEM, or planetary-exploration use case does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Hardware-Agnostic Design
+      description: Describe struct additions, numerical invariants, and zero-heap memory impact.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Constraints Check
+      options:
+        - label: Compatible with zero-heap static MCU execution (no malloc/new/String)
+        - label: Compiles cleanly under C++11 and C++17

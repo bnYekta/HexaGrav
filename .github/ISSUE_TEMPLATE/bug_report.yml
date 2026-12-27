@@ -1,0 +1,45 @@
+name: Bug Report
+description: Report a numerical issue, compile error, or runtime anomaly in HexaGrav
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for helping make HexaGrav deterministic and reliable across microcontrollers and simulation hosts.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description
+      description: Concise description of the bug and observed behavior.
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Kinematics
+        - GravityComp
+        - MotionProfile
+        - GaitEngine
+        - PowerBudget
+        - SafetyGuard
+        - ServoAdapter (Positional / 360-deg)
+        - Python companion (hexagrav-sim)
+        - Build / CMake / Arduino packaging
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Target Platform & Compiler
+      placeholder: "e.g., ESP32-S3 (arduino-esp32 2.0.17), Arduino Mega 2560 (avr-gcc 7.3), x86_64 CMake Clang 18"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproducible Inputs / Test Case
+      description: Provide geometry/gravity/input structs or failing CTest / pytest output.
+    validations:
+      required: true
