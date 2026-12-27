@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+
+PROJECT_NAME           = "HexaGrav"
+PROJECT_NUMBER         = "1.0.0"
+PROJECT_BRIEF          = "Zero-heap, hardware-agnostic C++ hexapod kinematics and planetary gravity-compensation library"
+OUTPUT_DIRECTORY       = build/doxygen
+INPUT                  = include src docs/ARCHITECTURE.md docs/MATH_MODEL.md docs/PLANETARY_APPLICATIONS.md docs/ADAPTER_GUIDE.md
+FILE_PATTERNS          = *.h *.hpp *.cpp *.md
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+JAVADOC_AUTOBRIEF      = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = NO

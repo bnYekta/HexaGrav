@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "HexaGrav: Zero-Heap Hexapod Kinematics, Planetary Gravity Compensation, and Locomotion Engine"
+message: "If you use HexaGrav in academic research, STEM robotics, or planetary analog simulations, please cite this software using the metadata below."
+type: software
+authors:
+  - name: "bnYekta"
+repository-code: "https://github.com/bnYekta/HexaGrav"
+url: "https://github.com/bnYekta/HexaGrav"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-27"
+keywords:
+  - hexapod
+  - inverse-kinematics
+  - gravity-compensation
+  - planetary-robotics
+  - embedded-systems
+  - gait-generation

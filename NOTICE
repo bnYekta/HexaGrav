@@ -1,0 +1,16 @@
+HexaGrav
+Copyright (c) 2026 bnYekta
+
+HexaGrav is licensed under the MIT License (see LICENSE).
+
+Provenance & Clean-Room Status:
+All C++ core modules under `src/` and `include/hexagrav/`, C++ tests under `tests/`,
+Arduino/CMake examples under `examples/`, and the Python companion package under
+`python/` were written from first principles specifically for HexaGrav as hardware-agnostic
+implementations of standard robotics kinematics, analytical Jacobians, static gravity
+compensation, minimum-jerk trajectories, and electromechanical power budgeting.
+
+No proprietary mechanical CAD files, PCB schematics, competition reports, or third-party
+copyleft/unlicensed source code are included in this distribution. Any architectural
+inspiration from prior MIT-licensed open-source prototyping ideas remains completely
+re-implemented from scratch without copied source code or external runtime dependencies.

@@ -1,0 +1,76 @@
+{
+  "name": "HexaGrav",
+  "version": "1.0.0",
+  "description": "Zero-heap, hardware-agnostic hexapod kinematics, planetary gravity compensation, multi-gait engine, power budget, and positional/360-deg servo adapter library.",
+  "keywords": [
+    "hexapod",
+    "kinematics",
+    "inverse-kinematics",
+    "gravity-compensation",
+    "robotics",
+    "gait",
+    "servo",
+    "planetary-robotics",
+    "embedded"
+  ],
+  "homepage": "https://github.com/bnYekta/HexaGrav",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bnYekta/HexaGrav.git"
+  },
+  "authors": [
+    {
+      "name": "bnYekta",
+      "maintainer": true
+    }
+  ],
+  "license": "MIT",
+  "frameworks": [
+    "arduino",
+    "espidf",
+    "*"
+  ],
+  "platforms": [
+    "*"
+  ],
+  "headers": [
+    "HexaGrav.h"
+  ],
+  "examples": [
+    {
+      "name": "01_SingleLeg_IK",
+      "base": "examples/01_SingleLeg_IK",
+      "files": [
+        "01_SingleLeg_IK.ino"
+      ]
+    },
+    {
+      "name": "02_GravityComp_TorqueEstimate",
+      "base": "examples/02_GravityComp_TorqueEstimate",
+      "files": [
+        "02_GravityComp_TorqueEstimate.ino"
+      ]
+    },
+    {
+      "name": "03_Hexapod_TripodGait_Demo",
+      "base": "examples/03_Hexapod_TripodGait_Demo",
+      "files": [
+        "03_Hexapod_TripodGait_Demo.ino"
+      ]
+    },
+    {
+      "name": "04_Planetary_Gravity_Comparison",
+      "base": "examples/04_Planetary_Gravity_Comparison",
+      "files": [
+        "04_Planetary_Gravity_Comparison.ino"
+      ]
+    },
+    {
+      "name": "05_Continuous360Servo_Adapter",
+      "base": "examples/05_Continuous360Servo_Adapter",
+      "files": [
+        "05_Continuous360Servo_Adapter.ino"
+      ]
+    }
+  ]
+}
